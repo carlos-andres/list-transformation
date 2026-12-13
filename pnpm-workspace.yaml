@@ -10,9 +10,8 @@ minimumReleaseAge: 10080
 saveExact: true
 frozenLockfile: true
 
-# minimatch via eslint and mocha's glob: dev-only, it only matches globs from our own config, and neither range takes the fix.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-g3hv-75wg-m249
-    # glob via mocha: dev-only, and our test runner never gives glob an AbortSignal.
-    - GHSA-3g3m-2fjr-6pw4
+# glob via mocha and minimatch via eslint and mocha: dev-only, and their ranges (^13, ^10) take no fix.
+# The patched majors pass compile, lint and the tests in both editors. Drop an entry once its parents ask for that major.
+overrides:
+  glob: ^14.0.6
+  minimatch: ^11.0.8
